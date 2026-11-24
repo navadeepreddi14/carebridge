@@ -1,0 +1,125 @@
+<%@ page import="java.util.List" %>
+<%@ page import="com.carebridge.dto.AppointmentDTO" %>
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>My Appointments</title>
+</head>
+
+<body>
+
+<h1>My Appointments</h1>
+
+<%
+    List<AppointmentDTO> appointments =
+        (List<AppointmentDTO>)
+        request.getAttribute("appointments");
+
+    if (appointments != null &&
+        !appointments.isEmpty()) {
+%>
+
+<table border="1" cellpadding="10">
+
+    <tr>
+        <th>Appointment ID</th>
+        <th>Doctor ID</th>
+        <th>Date</th>
+        <th>Time</th>
+        <th>Reason</th>
+        <th>Status</th>
+        <th>Action</th>
+    </tr>
+
+<%
+    for (AppointmentDTO appointment : appointments) {
+%>
+
+    <tr>
+
+        <td>
+            <%= appointment.getAppointmentId() %>
+        </td>
+
+        <td>
+            <%= appointment.getDoctorId() %>
+        </td>
+
+        <td>
+            <%= appointment.getAppointmentDate() %>
+        </td>
+
+        <td>
+            <%= appointment.getAppointmentTime() %>
+        </td>
+
+        <td>
+            <%= appointment.getReason() %>
+        </td>
+
+        <td>
+            <%= appointment.getStatus() %>
+        </td>
+
+        <td>
+
+<%
+        if ("PENDING".equalsIgnoreCase(
+                appointment.getStatus())) {
+%>
+
+            <form action="cancel-appointment"
+                  method="post">
+
+                <input type="hidden"
+                       name="appointmentId"
+                       value="<%= appointment.getAppointmentId() %>">
+
+                <button type="submit">
+                    Cancel
+                </button>
+
+            </form>
+
+<%
+        } else {
+%>
+
+            No Action
+
+<%
+        }
+%>
+
+        </td>
+
+    </tr>
+
+<%
+    }
+%>
+
+</table>
+
+<%
+    } else {
+%>
+
+<p>No appointments found.</p>
+
+<%
+    }
+%>
+
+<br>
+
+<a href="dashboard.html">
+    Back to Dashboard
+</a>
+
+</body>
+
+</html>

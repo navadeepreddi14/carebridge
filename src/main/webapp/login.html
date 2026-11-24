@@ -1,0 +1,665 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>CareBridge | Sign In</title>
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            background: #071827;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        /* BACKGROUND */
+
+        .background {
+            position: fixed;
+            inset: 0;
+            overflow: hidden;
+            z-index: 0;
+        }
+
+        .circle {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(2px);
+        }
+
+        .circle.one {
+            width: 420px;
+            height: 420px;
+            background: #0b7285;
+            top: -180px;
+            left: -130px;
+            opacity: 0.35;
+        }
+
+        .circle.two {
+            width: 500px;
+            height: 500px;
+            background: #1d4ed8;
+            bottom: -250px;
+            right: -180px;
+            opacity: 0.25;
+        }
+
+        /* MAIN */
+
+        .container {
+            width: 1050px;
+            min-height: 620px;
+            display: grid;
+            grid-template-columns: 1.1fr 0.9fr;
+            position: relative;
+            z-index: 2;
+            border: 1px solid rgba(255,255,255,0.12);
+            border-radius: 28px;
+            overflow: hidden;
+            background: rgba(255,255,255,0.07);
+            backdrop-filter: blur(18px);
+            box-shadow: 0 30px 80px rgba(0,0,0,0.45);
+        }
+
+        /* LEFT SIDE */
+
+        .left {
+            padding: 65px;
+            color: white;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .brand-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 14px;
+            background: #19c3c8;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 26px;
+            font-weight: bold;
+            color: #071827;
+        }
+
+        .brand-name {
+            font-size: 27px;
+            font-weight: 700;
+        }
+
+        .hero {
+            margin-top: 40px;
+        }
+
+        .hero h1 {
+            font-size: 54px;
+            line-height: 1.08;
+            margin-bottom: 25px;
+            letter-spacing: -2px;
+        }
+
+        .hero h1 span {
+            color: #19c3c8;
+        }
+
+        .hero p {
+            max-width: 480px;
+            color: #b8c7d9;
+            font-size: 17px;
+            line-height: 1.7;
+        }
+
+        /* HEALTHCARE INFO */
+
+        .features {
+            display: flex;
+            gap: 12px;
+            margin-top: 35px;
+            flex-wrap: wrap;
+        }
+
+        .feature {
+            padding: 11px 15px;
+            border-radius: 30px;
+            background: rgba(255,255,255,0.08);
+            border: 1px solid rgba(255,255,255,0.1);
+            color: #dce8f5;
+            font-size: 13px;
+        }
+
+        .bottom-text {
+            color: #8295aa;
+            font-size: 12px;
+        }
+
+        /* RIGHT SIDE */
+
+        .right {
+            background: #f8fafc;
+            padding: 55px 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .login-box {
+            width: 100%;
+            max-width: 380px;
+        }
+
+        .login-box h2 {
+            font-size: 34px;
+            color: #102a43;
+            margin-bottom: 9px;
+        }
+
+        .subtitle {
+            color: #718096;
+            font-size: 14px;
+            margin-bottom: 35px;
+        }
+
+        /* ERROR */
+
+        #errorMessage {
+            color: #dc2626;
+            font-size: 13px;
+            margin-bottom: 15px;
+            min-height: 18px;
+        }
+
+        /* INPUT */
+
+        .input-group {
+            margin-bottom: 22px;
+        }
+
+        .input-group label {
+            display: block;
+            color: #334e68;
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .input-wrapper {
+            position: relative;
+        }
+
+        .input-icon {
+            position: absolute;
+            left: 16px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 17px;
+            color: #829ab1;
+        }
+
+        .input-wrapper input {
+            width: 100%;
+            height: 52px;
+            padding: 0 45px;
+            border: 1px solid #d8e0e8;
+            border-radius: 12px;
+            outline: none;
+            font-size: 14px;
+            color: #102a43;
+            background: white;
+            transition: 0.25s;
+        }
+
+        .input-wrapper input:focus {
+            border-color: #19aeb5;
+            box-shadow: 0 0 0 4px rgba(25,174,181,0.10);
+        }
+
+        /* PASSWORD */
+
+        .show-password {
+            position: absolute;
+            right: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            border: none;
+            background: transparent;
+            color: #58718a;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        /* OPTIONS */
+
+        .options {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin: 4px 0 28px;
+            font-size: 12px;
+        }
+
+        .remember {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            color: #627d98;
+        }
+
+        .remember input {
+            accent-color: #0e9aa0;
+        }
+
+        .forgot {
+            color: #0e8f96;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        /* LOGIN BUTTON */
+
+        .login-btn {
+            width: 100%;
+            height: 52px;
+            border: none;
+            border-radius: 12px;
+            background: #0e9aa0;
+            color: white;
+            font-size: 15px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.25s;
+            box-shadow: 0 8px 20px rgba(14,154,160,0.22);
+        }
+
+        .login-btn:hover {
+            background: #087f85;
+            transform: translateY(-1px);
+        }
+
+        /* REGISTER */
+
+        .register {
+            text-align: center;
+            margin-top: 25px;
+            color: #718096;
+            font-size: 13px;
+        }
+
+        .register a {
+            color: #0e8f96;
+            text-decoration: none;
+            font-weight: 700;
+        }
+
+        /* SECURITY */
+
+        .security {
+            margin-top: 35px;
+            padding-top: 20px;
+            border-top: 1px solid #e5eaf0;
+            text-align: center;
+            color: #8a9aaa;
+            font-size: 11px;
+        }
+
+        /* MOBILE */
+
+        @media (max-width: 850px) {
+
+            body {
+                padding: 20px;
+                overflow: auto;
+            }
+
+            .container {
+                width: 100%;
+                grid-template-columns: 1fr;
+            }
+
+            .left {
+                padding: 40px;
+                min-height: 380px;
+            }
+
+            .hero h1 {
+                font-size: 40px;
+            }
+
+            .right {
+                padding: 40px;
+            }
+        }
+
+        @media (max-width: 500px) {
+
+            .left {
+                padding: 30px;
+            }
+
+            .hero h1 {
+                font-size: 34px;
+            }
+
+            .right {
+                padding: 30px 22px;
+            }
+
+            .container {
+                border-radius: 20px;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <div class="background">
+        <div class="circle one"></div>
+        <div class="circle two"></div>
+    </div>
+
+    <div class="container">
+
+        <!-- LEFT -->
+
+        <section class="left">
+
+            <div>
+
+                <div class="brand">
+
+                    <div class="brand-icon">
+                        +
+                    </div>
+
+                    <div class="brand-name">
+                        CareBridge
+                    </div>
+
+                </div>
+
+                <div class="hero">
+
+                    <h1>
+                        Healthcare that<br>
+                        <span>connects you.</span>
+                    </h1>
+
+                    <p>
+                        A smarter way to manage appointments,
+                        doctors, consultations and your complete
+                        healthcare journey in one secure platform.
+                    </p>
+
+                    <div class="features">
+
+                        <div class="feature">
+                            ✓ Easy Appointments
+                        </div>
+
+                        <div class="feature">
+                            ✓ Trusted Doctors
+                        </div>
+
+                        <div class="feature">
+                            ✓ Secure Records
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="bottom-text">
+                © 2026 CareBridge · Healthcare Management Platform
+            </div>
+
+        </section>
+
+
+        <!-- RIGHT -->
+
+        <section class="right">
+
+            <div class="login-box">
+
+                <h2>Welcome back</h2>
+
+                <p class="subtitle">
+                    Sign in to continue to your CareBridge account.
+                </p>
+
+                <div id="errorMessage"></div>
+
+                <form action="login" method="post">
+
+                    <!-- EMAIL -->
+
+                    <div class="input-group">
+
+                        <label>Email Address</label>
+
+                        <div class="input-wrapper">
+
+                            <span class="input-icon">
+                                ✉
+                            </span>
+
+                            <input
+                                type="email"
+                                name="email"
+                                placeholder="Enter your email"
+                                required
+                            >
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- PASSWORD -->
+
+                    <div class="input-group">
+
+                        <label>Password</label>
+
+                        <div class="input-wrapper">
+
+                            <span class="input-icon">
+                                🔒
+                            </span>
+
+                            <input
+                                type="password"
+                                name="password"
+                                id="password"
+                                placeholder="Enter your password"
+                                required
+                            >
+
+                            <button
+                                type="button"
+                                class="show-password"
+                                onclick="togglePassword()">
+                                SHOW
+                            </button>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- OPTIONS -->
+
+                    <div class="options">
+
+                        <label class="remember">
+
+                            <input
+                                type="checkbox"
+                                name="remember"
+                            >
+
+                            Remember me
+
+                        </label>
+
+                        <a href="forgot-password.html">Forgot Password?</a>
+
+                    </div>
+
+
+                    <!-- LOGIN -->
+
+                    <button
+                        type="submit"
+                        class="login-btn"
+                        id="loginButton">
+
+                        Sign In
+
+                    </button>
+
+                </form>
+
+
+                <!-- REGISTER -->
+
+                <div class="register">
+
+                    New to CareBridge?
+
+                    <a href="register.html">
+                        Create an account
+                    </a>
+
+                </div>
+
+
+                <!-- SECURITY -->
+
+                <div class="security">
+
+                    🔐 Secure &nbsp; • &nbsp;
+                    Private &nbsp; • &nbsp;
+                    Trusted Healthcare Platform
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </div>
+
+
+    <script>
+
+        /* PASSWORD SHOW / HIDE */
+
+        function togglePassword() {
+
+            const password =
+                document.getElementById("password");
+
+            const button =
+                document.querySelector(".show-password");
+
+            if (password.type === "password") {
+
+                password.type = "text";
+                button.textContent = "HIDE";
+
+            } else {
+
+                password.type = "password";
+                button.textContent = "SHOW";
+
+            }
+
+        }
+
+
+        /* ERROR MESSAGE */
+
+        const params =
+            new URLSearchParams(window.location.search);
+
+        const error =
+            params.get("error");
+
+        const errorMessage =
+            document.getElementById("errorMessage");
+
+
+        if (error === "true") {
+
+            errorMessage.textContent =
+                "Invalid email or password. Please try again.";
+
+        }
+
+        else if (error === "patient") {
+
+            errorMessage.textContent =
+                "Patient profile not found.";
+
+        }
+
+        else if (error === "doctor") {
+
+            errorMessage.textContent =
+                "Doctor profile not found.";
+
+        }
+
+        else if (error === "role") {
+
+            errorMessage.textContent =
+                "Invalid user role. Please contact administrator.";
+
+        }
+
+
+        /* BUTTON FEEDBACK */
+
+        document.querySelector("form")
+            .addEventListener("submit", function () {
+
+                const button =
+                    document.getElementById("loginButton");
+
+                button.textContent = "Signing in...";
+                button.style.opacity = "0.8";
+
+            });
+
+    </script>
+
+</body>
+
+</html>

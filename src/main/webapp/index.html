@@ -1,0 +1,2476 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+          content="CareBridge is a healthcare appointment and clinical workflow platform connecting patients, doctors and healthcare teams.">
+
+    <meta name="author"
+          content="CareBridge">
+
+    <title>CareBridge | Connected Healthcare</title>
+
+
+    <style>
+
+        /* =========================================================
+           GLOBAL
+        ========================================================= */
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family:
+                Inter,
+                "Segoe UI",
+                Arial,
+                sans-serif;
+
+            color: #102a43;
+
+            background: #f7fbfc;
+
+            line-height: 1.6;
+        }
+
+        a {
+            text-decoration: none;
+        }
+
+        button,
+        a {
+            -webkit-tap-highlight-color: transparent;
+        }
+
+
+        /* =========================================================
+           NAVBAR
+        ========================================================= */
+
+        .navbar {
+
+            position: sticky;
+
+            top: 0;
+
+            z-index: 1000;
+
+            height: 76px;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: space-between;
+
+            padding: 0 7%;
+
+            background:
+                rgba(255, 255, 255, 0.94);
+
+            backdrop-filter: blur(16px);
+
+            border-bottom:
+                1px solid #e7eef2;
+        }
+
+
+        .brand {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 12px;
+        }
+
+
+        .brand-logo {
+
+            width: 44px;
+
+            height: 44px;
+
+            border-radius: 13px;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #0ea5a8,
+                    #087f83
+                );
+
+            color: white;
+
+            font-size: 25px;
+
+            font-weight: 800;
+
+            box-shadow:
+                0 8px 20px
+                rgba(14, 165, 168, 0.20);
+        }
+
+
+        .brand-name {
+
+            color: #12344d;
+
+            font-size: 24px;
+
+            font-weight: 800;
+
+            letter-spacing: -0.7px;
+        }
+
+
+        .nav-links {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 34px;
+        }
+
+
+        .nav-links a {
+
+            color: #52677a;
+
+            font-size: 14px;
+
+            font-weight: 600;
+
+            transition: 0.25s;
+        }
+
+
+        .nav-links a:hover {
+
+            color: #0e969b;
+        }
+
+
+        .nav-login {
+
+            padding: 10px 20px;
+
+            border: 1px solid #d4e5e8;
+
+            border-radius: 9px;
+
+            color: #087f83 !important;
+        }
+
+
+        .nav-register {
+
+            padding: 11px 20px;
+
+            border-radius: 9px;
+
+            color: white !important;
+
+            background: #0e9aa0;
+
+            box-shadow:
+                0 7px 18px
+                rgba(14, 154, 160, 0.18);
+        }
+
+
+        /* =========================================================
+           HERO
+        ========================================================= */
+
+        .hero {
+
+            min-height: 680px;
+
+            display: grid;
+
+            grid-template-columns:
+                1.05fr 0.95fr;
+
+            align-items: center;
+
+            gap: 60px;
+
+            padding:
+                70px 7% 80px;
+
+            background:
+
+                radial-gradient(
+                    circle at 85% 20%,
+                    rgba(35, 185, 189, 0.12),
+                    transparent 28%
+                ),
+
+                linear-gradient(
+                    135deg,
+                    #f8fcfd 0%,
+                    #eef9fa 100%
+                );
+
+            overflow: hidden;
+        }
+
+
+        .hero-content {
+
+            max-width: 650px;
+        }
+
+
+        .eyebrow {
+
+            display: inline-flex;
+
+            align-items: center;
+
+            gap: 8px;
+
+            padding: 7px 13px;
+
+            margin-bottom: 23px;
+
+            border-radius: 30px;
+
+            background: #e0f7f7;
+
+            color: #087f83;
+
+            font-size: 12px;
+
+            font-weight: 800;
+
+            letter-spacing: 0.5px;
+
+            text-transform: uppercase;
+        }
+
+
+        .eyebrow-dot {
+
+            width: 7px;
+
+            height: 7px;
+
+            border-radius: 50%;
+
+            background: #0e9aa0;
+        }
+
+
+        .hero h1 {
+
+            font-size: clamp(42px, 5vw, 67px);
+
+            line-height: 1.08;
+
+            letter-spacing: -2.7px;
+
+            color: #102a43;
+
+            margin-bottom: 25px;
+        }
+
+
+        .hero h1 span {
+
+            color: #0e969b;
+        }
+
+
+        .hero-description {
+
+            max-width: 590px;
+
+            color: #627d98;
+
+            font-size: 17px;
+
+            line-height: 1.8;
+
+            margin-bottom: 34px;
+        }
+
+
+        .hero-buttons {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 14px;
+
+            flex-wrap: wrap;
+        }
+
+
+        .primary-btn {
+
+            display: inline-flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            min-width: 145px;
+
+            padding: 14px 25px;
+
+            border-radius: 10px;
+
+            color: white;
+
+            background: #0e9aa0;
+
+            font-size: 14px;
+
+            font-weight: 700;
+
+            box-shadow:
+                0 12px 25px
+                rgba(14, 154, 160, 0.20);
+
+            transition: 0.25s;
+        }
+
+
+        .primary-btn:hover {
+
+            transform: translateY(-2px);
+
+            background: #087f83;
+
+            box-shadow:
+                0 15px 28px
+                rgba(14, 154, 160, 0.25);
+        }
+
+
+        .secondary-btn {
+
+            display: inline-flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            min-width: 145px;
+
+            padding: 13px 25px;
+
+            border-radius: 10px;
+
+            border: 1px solid #c9dfe2;
+
+            color: #087f83;
+
+            background: white;
+
+            font-size: 14px;
+
+            font-weight: 700;
+
+            transition: 0.25s;
+        }
+
+
+        .secondary-btn:hover {
+
+            transform: translateY(-2px);
+
+            border-color: #0e9aa0;
+
+            background: #f4ffff;
+        }
+
+
+        /* =========================================================
+           HERO VISUAL
+        ========================================================= */
+
+        .hero-visual {
+
+            position: relative;
+
+            min-height: 500px;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+        }
+
+
+        .dashboard-card {
+
+            width: 430px;
+
+            min-height: 390px;
+
+            padding: 28px;
+
+            border-radius: 24px;
+
+            background: white;
+
+            border: 1px solid #e2eef0;
+
+            box-shadow:
+                0 30px 70px
+                rgba(16, 42, 67, 0.13);
+
+            position: relative;
+
+            z-index: 2;
+        }
+
+
+        .dashboard-header {
+
+            display: flex;
+
+            justify-content: space-between;
+
+            align-items: center;
+
+            margin-bottom: 27px;
+        }
+
+
+        .dashboard-title {
+
+            font-size: 15px;
+
+            font-weight: 800;
+
+            color: #163b56;
+        }
+
+
+        .live {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 6px;
+
+            color: #198754;
+
+            font-size: 11px;
+
+            font-weight: 700;
+        }
+
+
+        .live-dot {
+
+            width: 7px;
+
+            height: 7px;
+
+            border-radius: 50%;
+
+            background: #22c55e;
+        }
+
+
+        .patient-card {
+
+            padding: 18px;
+
+            border-radius: 15px;
+
+            background: #f5fafb;
+
+            margin-bottom: 16px;
+        }
+
+
+        .patient-top {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 13px;
+
+            margin-bottom: 17px;
+        }
+
+
+        .patient-avatar {
+
+            width: 44px;
+
+            height: 44px;
+
+            border-radius: 12px;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            background: #d9f5f5;
+
+            color: #087f83;
+
+            font-weight: 800;
+        }
+
+
+        .patient-name {
+
+            font-size: 13px;
+
+            font-weight: 800;
+
+            color: #163b56;
+        }
+
+
+        .patient-role {
+
+            color: #829ab1;
+
+            font-size: 11px;
+        }
+
+
+        .appointment-row {
+
+            display: flex;
+
+            justify-content: space-between;
+
+            align-items: center;
+
+            padding-top: 13px;
+
+            border-top: 1px solid #e3ecef;
+
+            font-size: 11px;
+        }
+
+
+        .appointment-time {
+
+            color: #087f83;
+
+            font-weight: 800;
+        }
+
+
+        .confirmed {
+
+            padding: 5px 9px;
+
+            border-radius: 20px;
+
+            background: #dcfce7;
+
+            color: #15803d;
+
+            font-weight: 700;
+        }
+
+
+        .stats-mini {
+
+            display: grid;
+
+            grid-template-columns: 1fr 1fr;
+
+            gap: 12px;
+        }
+
+
+        .mini-card {
+
+            padding: 17px;
+
+            border-radius: 14px;
+
+            border: 1px solid #edf2f4;
+
+            background: white;
+        }
+
+
+        .mini-number {
+
+            font-size: 23px;
+
+            font-weight: 800;
+
+            color: #12344d;
+        }
+
+
+        .mini-label {
+
+            color: #829ab1;
+
+            font-size: 10px;
+
+            margin-top: 3px;
+        }
+
+
+        .floating-card {
+
+            position: absolute;
+
+            z-index: 3;
+
+            padding: 15px 18px;
+
+            background: white;
+
+            border-radius: 14px;
+
+            box-shadow:
+                0 18px 40px
+                rgba(16,42,67,0.13);
+
+            border: 1px solid #e8f0f2;
+
+            font-size: 11px;
+
+            font-weight: 700;
+        }
+
+
+        .floating-card.one {
+
+            top: 48px;
+
+            right: -8px;
+
+            color: #087f83;
+        }
+
+
+        .floating-card.two {
+
+            bottom: 53px;
+
+            left: -18px;
+
+            color: #52677a;
+        }
+
+
+        /* =========================================================
+           TRUST STRIP
+        ========================================================= */
+
+        .trust-strip {
+
+            display: grid;
+
+            grid-template-columns:
+                repeat(4, 1fr);
+
+            padding:
+                32px 7%;
+
+            background: white;
+
+            border-bottom:
+                1px solid #e8eff1;
+        }
+
+
+        .trust-item {
+
+            text-align: center;
+
+            padding: 10px;
+
+            border-right:
+                1px solid #e8eff1;
+        }
+
+
+        .trust-item:last-child {
+
+            border-right: none;
+        }
+
+
+        .trust-number {
+
+            font-size: 25px;
+
+            font-weight: 800;
+
+            color: #12344d;
+        }
+
+
+        .trust-label {
+
+            color: #829ab1;
+
+            font-size: 12px;
+        }
+
+
+        /* =========================================================
+           COMMON SECTION
+        ========================================================= */
+
+        .section {
+
+            padding: 100px 7%;
+        }
+
+
+        .section-heading {
+
+            max-width: 680px;
+
+            margin: 0 auto 55px;
+
+            text-align: center;
+        }
+
+
+        .section-tag {
+
+            color: #0e969b;
+
+            font-size: 12px;
+
+            font-weight: 800;
+
+            letter-spacing: 1.2px;
+
+            text-transform: uppercase;
+
+            margin-bottom: 12px;
+        }
+
+
+        .section-heading h2 {
+
+            color: #12344d;
+
+            font-size: clamp(31px, 4vw, 45px);
+
+            line-height: 1.15;
+
+            letter-spacing: -1.3px;
+
+            margin-bottom: 16px;
+        }
+
+
+        .section-heading p {
+
+            color: #718096;
+
+            font-size: 15px;
+
+            line-height: 1.8;
+        }
+
+
+        /* =========================================================
+           SERVICES
+        ========================================================= */
+
+        .services {
+
+            background: white;
+        }
+
+
+        .service-grid {
+
+            display: grid;
+
+            grid-template-columns:
+                repeat(3, 1fr);
+
+            gap: 22px;
+        }
+
+
+        .service-card {
+
+            padding: 31px;
+
+            border:
+                1px solid #e4edef;
+
+            border-radius: 18px;
+
+            background: white;
+
+            transition: 0.3s;
+        }
+
+
+        .service-card:hover {
+
+            transform: translateY(-7px);
+
+            border-color: #b9e4e5;
+
+            box-shadow:
+                0 18px 40px
+                rgba(16,42,67,0.08);
+        }
+
+
+        .service-icon {
+
+            width: 52px;
+
+            height: 52px;
+
+            border-radius: 14px;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            background: #e3f7f7;
+
+            color: #087f83;
+
+            font-size: 23px;
+
+            margin-bottom: 22px;
+        }
+
+
+        .service-card h3 {
+
+            color: #163b56;
+
+            font-size: 18px;
+
+            margin-bottom: 10px;
+        }
+
+
+        .service-card p {
+
+            color: #718096;
+
+            font-size: 13px;
+
+            line-height: 1.75;
+        }
+
+
+        /* =========================================================
+           WORKFLOW
+        ========================================================= */
+
+        .workflow {
+
+            background:
+                linear-gradient(
+                    180deg,
+                    #f7fbfc,
+                    #eef8f9
+                );
+        }
+
+
+        .workflow-grid {
+
+            display: grid;
+
+            grid-template-columns:
+                repeat(3, 1fr);
+
+            gap: 25px;
+        }
+
+
+        .workflow-card {
+
+            text-align: center;
+
+            padding: 35px 25px;
+        }
+
+
+        .workflow-number {
+
+            width: 58px;
+
+            height: 58px;
+
+            margin: 0 auto 22px;
+
+            border-radius: 50%;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            background: #0e9aa0;
+
+            color: white;
+
+            font-size: 18px;
+
+            font-weight: 800;
+
+            box-shadow:
+                0 10px 25px
+                rgba(14,154,160,0.22);
+        }
+
+
+        .workflow-card h3 {
+
+            color: #163b56;
+
+            margin-bottom: 10px;
+
+            font-size: 18px;
+        }
+
+
+        .workflow-card p {
+
+            color: #718096;
+
+            font-size: 13px;
+
+            line-height: 1.7;
+        }
+
+
+        /* =========================================================
+           ROLES
+        ========================================================= */
+
+        .roles {
+
+            background: white;
+        }
+
+
+        .role-grid {
+
+            display: grid;
+
+            grid-template-columns:
+                repeat(3, 1fr);
+
+            gap: 22px;
+        }
+
+
+        .role-card {
+
+            min-height: 230px;
+
+            padding: 30px;
+
+            border-radius: 18px;
+
+            color: white;
+
+            position: relative;
+
+            overflow: hidden;
+        }
+
+
+        .role-card.patient {
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #087f83,
+                    #12a7ac
+                );
+        }
+
+
+        .role-card.doctor {
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #163b56,
+                    #285d7e
+                );
+        }
+
+
+        .role-card.admin {
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #334e68,
+                    #486581
+                );
+        }
+
+
+        .role-card h3 {
+
+            font-size: 21px;
+
+            margin-bottom: 12px;
+        }
+
+
+        .role-card p {
+
+            color: rgba(255,255,255,0.78);
+
+            font-size: 13px;
+
+            line-height: 1.75;
+
+            max-width: 290px;
+        }
+
+
+        .role-card::after {
+
+            content: "";
+
+            position: absolute;
+
+            width: 150px;
+
+            height: 150px;
+
+            border-radius: 50%;
+
+            right: -50px;
+
+            bottom: -60px;
+
+            background:
+                rgba(255,255,255,0.08);
+        }
+
+
+        /* =========================================================
+           SECURITY
+        ========================================================= */
+
+        .security {
+
+            padding: 80px 7%;
+
+            background: #102a43;
+
+            color: white;
+        }
+
+
+        .security-content {
+
+            max-width: 1050px;
+
+            margin: auto;
+
+            display: grid;
+
+            grid-template-columns: 1fr 1fr;
+
+            gap: 70px;
+
+            align-items: center;
+        }
+
+
+        .security h2 {
+
+            font-size: 37px;
+
+            line-height: 1.2;
+
+            letter-spacing: -1px;
+
+            margin-bottom: 18px;
+        }
+
+
+        .security p {
+
+            color: #b8c7d9;
+
+            font-size: 14px;
+
+            line-height: 1.8;
+        }
+
+
+        .security-points {
+
+            display: grid;
+
+            grid-template-columns: 1fr 1fr;
+
+            gap: 15px;
+        }
+
+
+        .security-point {
+
+            padding: 18px;
+
+            border:
+                1px solid
+                rgba(255,255,255,0.10);
+
+            border-radius: 13px;
+
+            background:
+                rgba(255,255,255,0.05);
+
+            color: #dce8f5;
+
+            font-size: 12px;
+
+            font-weight: 600;
+        }
+
+
+        /* =========================================================
+           CTA
+        ========================================================= */
+
+        .cta {
+
+            padding: 100px 7%;
+
+            text-align: center;
+
+            background: #f7fbfc;
+        }
+
+
+        .cta-box {
+
+            max-width: 900px;
+
+            margin: auto;
+
+            padding: 65px 40px;
+
+            border-radius: 25px;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #e0f7f7,
+                    #f1fbfb
+                );
+
+            border:
+                1px solid #ccebed;
+        }
+
+
+        .cta h2 {
+
+            color: #12344d;
+
+            font-size: 39px;
+
+            letter-spacing: -1.2px;
+
+            margin-bottom: 14px;
+        }
+
+
+        .cta p {
+
+            color: #627d98;
+
+            font-size: 14px;
+
+            margin-bottom: 28px;
+        }
+
+
+        /* =========================================================
+           FOOTER
+        ========================================================= */
+
+        footer {
+
+            background: #071827;
+
+            color: white;
+
+            padding:
+                55px 7% 25px;
+        }
+
+
+        .footer-top {
+
+            display: grid;
+
+            grid-template-columns:
+                1.5fr 1fr 1fr;
+
+            gap: 50px;
+
+            padding-bottom: 45px;
+
+            border-bottom:
+                1px solid
+                rgba(255,255,255,0.09);
+        }
+
+
+        .footer-brand {
+
+            max-width: 340px;
+        }
+
+
+        .footer-brand .brand-name {
+
+            color: white;
+
+            display: block;
+
+            margin-bottom: 13px;
+        }
+
+
+        .footer-brand p {
+
+            color: #829ab1;
+
+            font-size: 13px;
+
+            line-height: 1.8;
+        }
+
+
+        .footer-column h4 {
+
+            color: white;
+
+            font-size: 13px;
+
+            margin-bottom: 17px;
+        }
+
+
+        .footer-column a {
+
+            display: block;
+
+            color: #829ab1;
+
+            font-size: 12px;
+
+            margin-bottom: 10px;
+
+            transition: 0.2s;
+        }
+
+
+        .footer-column a:hover {
+
+            color: #19c3c8;
+        }
+
+
+        .footer-bottom {
+
+            display: flex;
+
+            justify-content: space-between;
+
+            gap: 20px;
+
+            padding-top: 22px;
+
+            color: #60778d;
+
+            font-size: 11px;
+        }
+
+
+        /* =========================================================
+           RESPONSIVE
+        ========================================================= */
+
+        @media (max-width: 950px) {
+
+            .nav-links {
+
+                gap: 15px;
+            }
+
+            .hero {
+
+                grid-template-columns: 1fr;
+
+                text-align: center;
+            }
+
+            .hero-content {
+
+                margin: auto;
+            }
+
+            .hero-description {
+
+                margin-left: auto;
+
+                margin-right: auto;
+            }
+
+            .hero-buttons {
+
+                justify-content: center;
+            }
+
+            .hero-visual {
+
+                min-height: 450px;
+            }
+
+            .service-grid,
+            .workflow-grid,
+            .role-grid {
+
+                grid-template-columns:
+                    1fr 1fr;
+            }
+
+            .security-content {
+
+                grid-template-columns: 1fr;
+            }
+        }
+
+
+        @media (max-width: 700px) {
+
+            .navbar {
+
+                height: auto;
+
+                padding: 16px 5%;
+
+                flex-wrap: wrap;
+
+                gap: 15px;
+            }
+
+            .nav-links {
+
+                width: 100%;
+
+                justify-content: center;
+
+                flex-wrap: wrap;
+
+                gap: 10px;
+            }
+
+            .nav-links a {
+
+                font-size: 12px;
+            }
+
+            .hero {
+
+                padding:
+                    55px 5%;
+            }
+
+            .hero h1 {
+
+                letter-spacing: -1.8px;
+            }
+
+            .dashboard-card {
+
+                width: 90%;
+            }
+
+            .floating-card.one {
+
+                right: 0;
+            }
+
+            .floating-card.two {
+
+                left: 0;
+            }
+
+            .trust-strip {
+
+                grid-template-columns:
+                    1fr 1fr;
+            }
+
+            .trust-item:nth-child(2) {
+
+                border-right: none;
+            }
+
+            .trust-item {
+
+                margin-bottom: 12px;
+            }
+
+            .service-grid,
+            .workflow-grid,
+            .role-grid {
+
+                grid-template-columns: 1fr;
+            }
+
+            .section {
+
+                padding:
+                    70px 5%;
+            }
+
+            .security {
+
+                padding:
+                    70px 5%;
+            }
+
+            .security-points {
+
+                grid-template-columns: 1fr;
+            }
+
+            .footer-top {
+
+                grid-template-columns: 1fr;
+            }
+
+            .footer-bottom {
+
+                flex-direction: column;
+
+                text-align: center;
+            }
+        }
+
+
+        @media (max-width: 450px) {
+
+            .brand-name {
+
+                font-size: 20px;
+            }
+
+            .hero h1 {
+
+                font-size: 39px;
+            }
+
+            .hero-description {
+
+                font-size: 14px;
+            }
+
+            .dashboard-card {
+
+                padding: 20px;
+            }
+
+            .cta-box {
+
+                padding:
+                    45px 22px;
+            }
+
+            .cta h2 {
+
+                font-size: 30px;
+            }
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+    <!-- =========================================================
+         NAVIGATION
+    ========================================================= -->
+
+    <header class="navbar">
+
+        <a href="index.html" class="brand">
+
+            <div class="brand-logo">
+                +
+            </div>
+
+            <div class="brand-name">
+                CareBridge
+            </div>
+
+        </a>
+
+
+        <nav class="nav-links">
+
+            <a href="#home">
+                Home
+            </a>
+
+            <a href="#services">
+                Services
+            </a>
+
+            <a href="#workflow">
+                How It Works
+            </a>
+
+            <a href="#security">
+                Security
+            </a>
+
+            <a href="login.html"
+               class="nav-login">
+                Login
+            </a>
+
+            <a href="register.html"
+               class="nav-register">
+                Get Started
+            </a>
+
+        </nav>
+
+    </header>
+
+
+
+    <!-- =========================================================
+         HERO
+    ========================================================= -->
+
+    <main>
+
+
+        <section class="hero"
+                 id="home">
+
+
+            <div class="hero-content">
+
+
+                <div class="eyebrow">
+
+                    <span class="eyebrow-dot"></span>
+
+                    Connected Healthcare Platform
+
+                </div>
+
+
+                <h1>
+
+                    Better healthcare
+                    <br>
+
+                    starts with a
+                    <span>better bridge.</span>
+
+                </h1>
+
+
+                <p class="hero-description">
+
+                    CareBridge brings patients, doctors and
+                    healthcare teams together through one
+                    connected platform for appointments,
+                    consultations, clinical workflows and
+                    healthcare records.
+
+                </p>
+
+
+                <div class="hero-buttons">
+
+                    <a href="login.html"
+                       class="primary-btn">
+
+                        Login to CareBridge
+                        →
+
+                    </a>
+
+
+                    <a href="register.html"
+                       class="secondary-btn">
+
+                        Create Account
+
+                    </a>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- HERO VISUAL -->
+
+            <div class="hero-visual">
+
+
+                <div class="floating-card one">
+
+                    ✓ Appointment Confirmed
+
+                </div>
+
+
+                <div class="dashboard-card">
+
+
+                    <div class="dashboard-header">
+
+                        <div class="dashboard-title">
+
+                            Today's Healthcare Overview
+
+                        </div>
+
+
+                        <div class="live">
+
+                            <span class="live-dot"></span>
+
+                            LIVE
+
+                        </div>
+
+                    </div>
+
+
+
+                    <div class="patient-card">
+
+
+                        <div class="patient-top">
+
+                            <div class="patient-avatar">
+                                CB
+                            </div>
+
+
+                            <div>
+
+                                <div class="patient-name">
+
+                                    Patient Care
+
+                                </div>
+
+                                <div class="patient-role">
+
+                                    Healthcare Dashboard
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="appointment-row">
+
+                            <span>
+                                Upcoming Consultation
+                            </span>
+
+                            <span class="appointment-time">
+                                10:30 AM
+                            </span>
+
+                        </div>
+
+
+                        <div class="appointment-row">
+
+                            <span>
+                                Appointment Status
+                            </span>
+
+                            <span class="confirmed">
+                                CONFIRMED
+                            </span>
+
+                        </div>
+
+                    </div>
+
+
+
+                    <div class="stats-mini">
+
+
+                        <div class="mini-card">
+
+                            <div class="mini-number">
+                                04
+                            </div>
+
+                            <div class="mini-label">
+                                Upcoming Appointments
+                            </div>
+
+                        </div>
+
+
+                        <div class="mini-card">
+
+                            <div class="mini-number">
+                                12
+                            </div>
+
+                            <div class="mini-label">
+                                Healthcare Records
+                            </div>
+
+                        </div>
+
+
+                        <div class="mini-card">
+
+                            <div class="mini-number">
+                                03
+                            </div>
+
+                            <div class="mini-label">
+                                Active Prescriptions
+                            </div>
+
+                        </div>
+
+
+                        <div class="mini-card">
+
+                            <div class="mini-number">
+                                24/7
+                            </div>
+
+                            <div class="mini-label">
+                                Secure Access
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <div class="floating-card two">
+
+                    🔒 Secure Clinical Workflow
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =====================================================
+             TRUST / PLATFORM STATS
+        ====================================================== -->
+
+        <section class="trust-strip">
+
+
+            <div class="trust-item">
+
+                <div class="trust-number">
+                    24/7
+                </div>
+
+                <div class="trust-label">
+                    Platform Availability
+                </div>
+
+            </div>
+
+
+            <div class="trust-item">
+
+                <div class="trust-number">
+                    3
+                </div>
+
+                <div class="trust-label">
+                    Connected User Roles
+                </div>
+
+            </div>
+
+
+            <div class="trust-item">
+
+                <div class="trust-number">
+                    1
+                </div>
+
+                <div class="trust-label">
+                    Unified Healthcare Platform
+                </div>
+
+            </div>
+
+
+            <div class="trust-item">
+
+                <div class="trust-number">
+                    100%
+                </div>
+
+                <div class="trust-label">
+                    Workflow Focused
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =====================================================
+             SERVICES
+        ====================================================== -->
+
+        <section class="section services"
+                 id="services">
+
+
+            <div class="section-heading">
+
+                <div class="section-tag">
+                    What CareBridge Provides
+                </div>
+
+                <h2>
+                    Everything connected in one healthcare workflow
+                </h2>
+
+                <p>
+
+                    From discovering a doctor to completing a
+                    consultation and managing prescriptions,
+                    CareBridge brings the complete workflow
+                    into one structured platform.
+
+                </p>
+
+            </div>
+
+
+
+            <div class="service-grid">
+
+
+                <div class="service-card">
+
+                    <div class="service-icon">
+                        +
+                    </div>
+
+                    <h3>
+                        Smart Appointments
+                    </h3>
+
+                    <p>
+
+                        Find available doctors, view available
+                        time slots, book appointments and track
+                        appointment status from one place.
+
+                    </p>
+
+                </div>
+
+
+
+                <div class="service-card">
+
+                    <div class="service-icon">
+                        ♡
+                    </div>
+
+                    <h3>
+                        Doctor Consultations
+                    </h3>
+
+                    <p>
+
+                        Doctors can manage appointments,
+                        review patient information and maintain
+                        structured consultation details.
+
+                    </p>
+
+                </div>
+
+
+
+                <div class="service-card">
+
+                    <div class="service-icon">
+                        ✓
+                    </div>
+
+                    <h3>
+                        Clinical Workflow
+                    </h3>
+
+                    <p>
+
+                        Connect appointment, consultation,
+                        diagnosis and prescription workflows
+                        into one continuous clinical process.
+
+                    </p>
+
+                </div>
+
+
+
+                <div class="service-card">
+
+                    <div class="service-icon">
+                        ▣
+                    </div>
+
+                    <h3>
+                        Digital Prescriptions
+                    </h3>
+
+                    <p>
+
+                        Create, manage and view prescription
+                        information with medicine dosage,
+                        frequency, duration and instructions.
+
+                    </p>
+
+                </div>
+
+
+
+                <div class="service-card">
+
+                    <div class="service-icon">
+                        ◉
+                    </div>
+
+                    <h3>
+                        Patient Management
+                    </h3>
+
+                    <p>
+
+                        Maintain organized patient profiles
+                        and provide healthcare teams with the
+                        information needed for better care.
+
+                    </p>
+
+                </div>
+
+
+
+                <div class="service-card">
+
+                    <div class="service-icon">
+                        ⚙
+                    </div>
+
+                    <h3>
+                        Administrative Control
+                    </h3>
+
+                    <p>
+
+                        Administrators can manage users,
+                        doctors and healthcare operations
+                        through a centralized management layer.
+
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =====================================================
+             WORKFLOW
+        ====================================================== -->
+
+        <section class="section workflow"
+                 id="workflow">
+
+
+            <div class="section-heading">
+
+                <div class="section-tag">
+                    Simple Workflow
+                </div>
+
+                <h2>
+                    From appointment to completed care
+                </h2>
+
+                <p>
+
+                    CareBridge follows a structured healthcare
+                    workflow designed to keep every important
+                    step connected.
+
+                </p>
+
+            </div>
+
+
+
+            <div class="workflow-grid">
+
+
+                <div class="workflow-card">
+
+                    <div class="workflow-number">
+                        01
+                    </div>
+
+                    <h3>
+                        Find & Book
+                    </h3>
+
+                    <p>
+
+                        Patients discover doctors, check
+                        availability and request an appointment
+                        according to their needs.
+
+                    </p>
+
+                </div>
+
+
+
+                <div class="workflow-card">
+
+                    <div class="workflow-number">
+                        02
+                    </div>
+
+                    <h3>
+                        Consult
+                    </h3>
+
+                    <p>
+
+                        Doctors review appointment information,
+                        record symptoms, diagnosis and
+                        consultation notes.
+
+                    </p>
+
+                </div>
+
+
+
+                <div class="workflow-card">
+
+                    <div class="workflow-number">
+                        03
+                    </div>
+
+                    <h3>
+                        Complete Care
+                    </h3>
+
+                    <p>
+
+                        Prescriptions are created and the
+                        appointment moves through the clinical
+                        workflow toward completion.
+
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =====================================================
+             USER ROLES
+        ====================================================== -->
+
+        <section class="section roles">
+
+
+            <div class="section-heading">
+
+                <div class="section-tag">
+                    Built For Everyone
+                </div>
+
+                <h2>
+                    One platform. Three connected experiences.
+                </h2>
+
+                <p>
+
+                    Every role gets the tools needed to perform
+                    their part of the healthcare journey.
+
+                </p>
+
+            </div>
+
+
+
+            <div class="role-grid">
+
+
+                <div class="role-card patient">
+
+                    <h3>
+                        Patients
+                    </h3>
+
+                    <p>
+
+                        Manage your profile, discover doctors,
+                        book appointments, track consultations
+                        and access prescriptions from one place.
+
+                    </p>
+
+                </div>
+
+
+
+                <div class="role-card doctor">
+
+                    <h3>
+                        Doctors
+                    </h3>
+
+                    <p>
+
+                        Manage appointment requests, review
+                        patient details, conduct consultations
+                        and create structured prescriptions.
+
+                    </p>
+
+                </div>
+
+
+
+                <div class="role-card admin">
+
+                    <h3>
+                        Administrators
+                    </h3>
+
+                    <p>
+
+                        Maintain users, doctors and operational
+                        workflows through centralized administrative
+                        controls.
+
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =====================================================
+             SECURITY
+        ====================================================== -->
+
+        <section class="security"
+                 id="security">
+
+
+            <div class="security-content">
+
+
+                <div>
+
+                    <h2>
+                        Healthcare workflows
+                        built around trust.
+                    </h2>
+
+                    <p>
+
+                        CareBridge is designed with a structured
+                        backend architecture where authentication,
+                        role-based access, appointments,
+                        consultations and prescriptions work
+                        together as a connected system.
+
+                    </p>
+
+                </div>
+
+
+
+                <div class="security-points">
+
+
+                    <div class="security-point">
+                        🔐 Secure Authentication
+                    </div>
+
+
+                    <div class="security-point">
+                        👤 Role-Based Access
+                    </div>
+
+
+                    <div class="security-point">
+                        🗄 Structured Data Management
+                    </div>
+
+
+                    <div class="security-point">
+                        📋 Clinical Workflow Tracking
+                    </div>
+
+
+                    <div class="security-point">
+                        🔎 Controlled Access
+                    </div>
+
+
+                    <div class="security-point">
+                        ⚡ Reliable Backend Workflow
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =====================================================
+             CTA
+        ====================================================== -->
+
+        <section class="cta">
+
+
+            <div class="cta-box">
+
+                <h2>
+                    Ready to experience connected healthcare?
+                </h2>
+
+                <p>
+
+                    Access your CareBridge account or create
+                    a new account to begin your healthcare journey.
+
+                </p>
+
+
+                <div class="hero-buttons"
+                     style="justify-content:center;">
+
+                    <a href="login.html"
+                       class="primary-btn">
+
+                        Login to CareBridge
+                        →
+
+                    </a>
+
+
+                    <a href="register.html"
+                       class="secondary-btn">
+
+                        Create Account
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+    </main>
+
+
+
+    <!-- =========================================================
+         FOOTER
+    ========================================================= -->
+
+    <footer>
+
+
+        <div class="footer-top">
+
+
+            <div class="footer-brand">
+
+                <div class="brand-name">
+                    CareBridge
+                </div>
+
+                <p>
+
+                    A connected healthcare appointment and
+                    clinical workflow platform designed to
+                    bring patients, doctors and healthcare
+                    operations together.
+
+                </p>
+
+            </div>
+
+
+
+            <div class="footer-column">
+
+                <h4>
+                    Platform
+                </h4>
+
+                <a href="#services">
+                    Services
+                </a>
+
+                <a href="#workflow">
+                    How It Works
+                </a>
+
+                <a href="#security">
+                    Security
+                </a>
+
+            </div>
+
+
+
+            <div class="footer-column">
+
+                <h4>
+                    Account
+                </h4>
+
+                <a href="login.html">
+                    Login
+                </a>
+
+                <a href="register.html">
+                    Register
+                </a>
+
+                <a href="index.html">
+                    Home
+                </a>
+
+            </div>
+
+        </div>
+
+
+
+        <div class="footer-bottom">
+
+            <span>
+                © 2026 CareBridge. All rights reserved.
+            </span>
+
+            <span>
+                Healthcare Appointment & Clinical Workflow Platform
+            </span>
+
+        </div>
+
+    </footer>
+
+
+
+    <script src="js/script.js"></script>
+
+</body>
+
+</html>

@@ -1,0 +1,1434 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+          content="Create your secure CareBridge healthcare account.">
+
+    <title>CareBridge | Create Account</title>
+
+
+    <style>
+
+        /* =====================================================
+           GLOBAL
+        ===================================================== */
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+
+            font-family:
+                "Segoe UI",
+                Arial,
+                sans-serif;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #071827 0%,
+                    #0b2638 55%,
+                    #087f83 100%
+                );
+
+            color: #102a43;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            padding: 35px 20px;
+
+            position: relative;
+
+            overflow-x: hidden;
+        }
+
+
+        /* =====================================================
+           BACKGROUND DECORATION
+        ===================================================== */
+
+        .background-circle {
+            position: fixed;
+
+            border-radius: 50%;
+
+            pointer-events: none;
+        }
+
+
+        .circle-one {
+            width: 420px;
+
+            height: 420px;
+
+            background:
+                rgba(25, 195, 200, 0.10);
+
+            top: -180px;
+
+            left: -150px;
+        }
+
+
+        .circle-two {
+            width: 500px;
+
+            height: 500px;
+
+            background:
+                rgba(255, 255, 255, 0.05);
+
+            right: -220px;
+
+            bottom: -250px;
+        }
+
+
+        /* =====================================================
+           MAIN CONTAINER
+        ===================================================== */
+
+        .register-container {
+
+            width: 1050px;
+
+            max-width: 100%;
+
+            min-height: 650px;
+
+            display: grid;
+
+            grid-template-columns:
+                0.85fr 1.15fr;
+
+            background: white;
+
+            border-radius: 25px;
+
+            overflow: hidden;
+
+            position: relative;
+
+            z-index: 2;
+
+            box-shadow:
+                0 35px 90px
+                rgba(0, 0, 0, 0.35);
+        }
+
+
+        /* =====================================================
+           LEFT INFORMATION PANEL
+        ===================================================== */
+
+        .info-panel {
+
+            padding: 55px;
+
+            background:
+                linear-gradient(
+                    150deg,
+                    #0e9aa0,
+                    #087f83
+                );
+
+            color: white;
+
+            display: flex;
+
+            flex-direction: column;
+
+            justify-content: space-between;
+        }
+
+
+        /* BRAND */
+
+        .brand {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 12px;
+        }
+
+
+        .brand-icon {
+
+            width: 45px;
+
+            height: 45px;
+
+            border-radius: 12px;
+
+            background: white;
+
+            color: #087f83;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            font-size: 25px;
+
+            font-weight: 900;
+        }
+
+
+        .brand-name {
+
+            font-size: 23px;
+
+            font-weight: 800;
+        }
+
+
+        /* INFO CONTENT */
+
+        .info-content {
+
+            margin-top: 40px;
+        }
+
+
+        .info-content h1 {
+
+            font-size: 42px;
+
+            line-height: 1.15;
+
+            letter-spacing: -1.5px;
+
+            margin-bottom: 20px;
+        }
+
+
+        .info-content h1 span {
+
+            color: #c9ffff;
+        }
+
+
+        .info-content p {
+
+            color:
+                rgba(255, 255, 255, 0.80);
+
+            font-size: 14px;
+
+            line-height: 1.8;
+
+            max-width: 350px;
+        }
+
+
+        /* BENEFITS */
+
+        .benefits {
+
+            margin-top: 32px;
+
+            display: flex;
+
+            flex-direction: column;
+
+            gap: 15px;
+        }
+
+
+        .benefit {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 12px;
+
+            color:
+                rgba(255, 255, 255, 0.90);
+
+            font-size: 13px;
+
+            font-weight: 600;
+        }
+
+
+        .benefit-icon {
+
+            width: 30px;
+
+            height: 30px;
+
+            border-radius: 9px;
+
+            background:
+                rgba(255, 255, 255, 0.14);
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            font-size: 13px;
+        }
+
+
+        .info-footer {
+
+            color:
+                rgba(255, 255, 255, 0.55);
+
+            font-size: 11px;
+        }
+
+
+        /* =====================================================
+           FORM PANEL
+        ===================================================== */
+
+        .form-panel {
+
+            padding: 48px 60px;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+        }
+
+
+        .form-wrapper {
+
+            width: 100%;
+
+            max-width: 470px;
+        }
+
+
+        .form-header {
+
+            margin-bottom: 27px;
+        }
+
+
+        .form-header h2 {
+
+            color: #12344d;
+
+            font-size: 31px;
+
+            letter-spacing: -0.8px;
+
+            margin-bottom: 7px;
+        }
+
+
+        .form-header p {
+
+            color: #718096;
+
+            font-size: 13px;
+        }
+
+
+        /* =====================================================
+           FORM GRID
+        ===================================================== */
+
+        .form-grid {
+
+            display: grid;
+
+            grid-template-columns:
+                1fr 1fr;
+
+            gap: 17px;
+        }
+
+
+        .full-width {
+
+            grid-column:
+                1 / -1;
+        }
+
+
+        /* =====================================================
+           INPUT GROUP
+        ===================================================== */
+
+        .input-group {
+
+            margin-bottom: 2px;
+        }
+
+
+        .input-group label {
+
+            display: block;
+
+            color: #334e68;
+
+            font-size: 12px;
+
+            font-weight: 700;
+
+            margin-bottom: 7px;
+        }
+
+
+        .input-wrapper {
+
+            position: relative;
+        }
+
+
+        .input-icon {
+
+            position: absolute;
+
+            left: 14px;
+
+            top: 50%;
+
+            transform:
+                translateY(-50%);
+
+            color: #829ab1;
+
+            font-size: 15px;
+
+            pointer-events: none;
+        }
+
+
+        .input-wrapper input,
+        .input-wrapper select {
+
+            width: 100%;
+
+            height: 47px;
+
+            padding:
+                0 15px 0 40px;
+
+            border:
+                1px solid #dce5ea;
+
+            border-radius: 10px;
+
+            outline: none;
+
+            background: #fbfdfe;
+
+            color: #163b56;
+
+            font-size: 13px;
+
+            transition: 0.25s;
+        }
+
+
+        .input-wrapper select {
+
+            appearance: none;
+
+            cursor: pointer;
+
+            padding-right: 35px;
+        }
+
+
+        .input-wrapper input::placeholder {
+
+            color: #a0aec0;
+        }
+
+
+        .input-wrapper input:focus,
+        .input-wrapper select:focus {
+
+            background: white;
+
+            border-color: #0e9aa0;
+
+            box-shadow:
+                0 0 0 4px
+                rgba(14, 154, 160, 0.09);
+        }
+
+
+        /* =====================================================
+           PASSWORD
+        ===================================================== */
+
+        .password-toggle {
+
+            position: absolute;
+
+            right: 13px;
+
+            top: 50%;
+
+            transform:
+                translateY(-50%);
+
+            border: none;
+
+            background: transparent;
+
+            color: #58718a;
+
+            cursor: pointer;
+
+            font-size: 10px;
+
+            font-weight: 800;
+        }
+
+
+        .password-input {
+
+            padding-right: 60px !important;
+        }
+
+
+        /* =====================================================
+           ROLE SELECTION
+        ===================================================== */
+
+        .role-selection {
+
+            display: grid;
+
+            grid-template-columns:
+                1fr 1fr;
+
+            gap: 10px;
+
+            margin-top: 3px;
+        }
+
+
+        .role-option {
+
+            position: relative;
+        }
+
+
+        .role-option input {
+
+            position: absolute;
+
+            opacity: 0;
+
+            pointer-events: none;
+        }
+
+
+        .role-label {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 9px;
+
+            min-height: 48px;
+
+            padding: 0 13px;
+
+            border:
+                1px solid #dce5ea;
+
+            border-radius: 10px;
+
+            color: #52677a;
+
+            background: #fbfdfe;
+
+            font-size: 12px;
+
+            font-weight: 700;
+
+            cursor: pointer;
+
+            transition: 0.25s;
+        }
+
+
+        .role-symbol {
+
+            width: 28px;
+
+            height: 28px;
+
+            border-radius: 8px;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            background: #e3f7f7;
+
+            color: #087f83;
+
+            font-weight: 800;
+        }
+
+
+        .role-option input:checked
+        + .role-label {
+
+            border-color: #0e9aa0;
+
+            background: #effcfc;
+
+            color: #087f83;
+
+            box-shadow:
+                0 0 0 3px
+                rgba(14, 154, 160, 0.08);
+        }
+
+
+        /* =====================================================
+           TERMS
+        ===================================================== */
+
+        .terms {
+
+            display: flex;
+
+            align-items: flex-start;
+
+            gap: 8px;
+
+            margin:
+                19px 0 22px;
+
+            color: #718096;
+
+            font-size: 11px;
+
+            line-height: 1.5;
+        }
+
+
+        .terms input {
+
+            margin-top: 2px;
+
+            accent-color: #0e9aa0;
+        }
+
+
+        .terms a {
+
+            color: #087f83;
+
+            font-weight: 700;
+        }
+
+
+        /* =====================================================
+           REGISTER BUTTON
+        ===================================================== */
+
+        .register-button {
+
+            width: 100%;
+
+            height: 51px;
+
+            border: none;
+
+            border-radius: 10px;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #0e9aa0,
+                    #087f83
+                );
+
+            color: white;
+
+            font-size: 14px;
+
+            font-weight: 800;
+
+            cursor: pointer;
+
+            box-shadow:
+                0 10px 22px
+                rgba(14, 154, 160, 0.20);
+
+            transition: 0.25s;
+        }
+
+
+        .register-button:hover {
+
+            transform:
+                translateY(-2px);
+
+            box-shadow:
+                0 14px 27px
+                rgba(14, 154, 160, 0.27);
+        }
+
+
+        /* =====================================================
+           LOGIN LINK
+        ===================================================== */
+
+        .login-link {
+
+            text-align: center;
+
+            margin-top: 18px;
+
+            color: #718096;
+
+            font-size: 12px;
+        }
+
+
+        .login-link a {
+
+            color: #087f83;
+
+            font-weight: 800;
+
+            margin-left: 4px;
+        }
+
+
+        /* =====================================================
+           SECURITY
+        ===================================================== */
+
+        .security-note {
+
+            text-align: center;
+
+            margin-top: 20px;
+
+            padding-top: 15px;
+
+            border-top:
+                1px solid #edf2f4;
+
+            color: #98a7b5;
+
+            font-size: 10px;
+        }
+
+
+        /* =====================================================
+           RESPONSIVE
+        ===================================================== */
+
+        @media (max-width: 850px) {
+
+            body {
+
+                padding: 20px;
+
+            }
+
+
+            .register-container {
+
+                grid-template-columns: 1fr;
+
+            }
+
+
+            .info-panel {
+
+                padding: 35px;
+
+                min-height: 360px;
+
+            }
+
+
+            .info-content {
+
+                margin-top: 30px;
+
+            }
+
+
+            .info-content h1 {
+
+                font-size: 34px;
+
+            }
+
+
+            .form-panel {
+
+                padding: 40px 35px;
+
+            }
+
+        }
+
+
+        @media (max-width: 550px) {
+
+            .form-panel {
+
+                padding:
+                    35px 22px;
+
+            }
+
+
+            .info-panel {
+
+                padding:
+                    30px 25px;
+
+            }
+
+
+            .form-grid {
+
+                grid-template-columns: 1fr;
+
+            }
+
+
+            .full-width {
+
+                grid-column:
+                    auto;
+            }
+
+
+            .role-selection {
+
+                grid-template-columns: 1fr;
+
+            }
+
+
+            .info-content h1 {
+
+                font-size: 31px;
+
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+    <!-- BACKGROUND -->
+
+    <div class="background-circle circle-one"></div>
+
+    <div class="background-circle circle-two"></div>
+
+
+
+    <!-- =====================================================
+         REGISTER CONTAINER
+    ====================================================== -->
+
+    <div class="register-container">
+
+
+
+        <!-- =================================================
+             LEFT INFORMATION
+        ================================================== -->
+
+        <section class="info-panel">
+
+
+            <div>
+
+
+                <!-- BRAND -->
+
+                <a href="index.html"
+                   class="brand">
+
+                    <div class="brand-icon">
+                        +
+                    </div>
+
+                    <div class="brand-name">
+                        CareBridge
+                    </div>
+
+                </a>
+
+
+
+                <!-- CONTENT -->
+
+                <div class="info-content">
+
+                    <h1>
+
+                        Start your
+                        <br>
+
+                        <span>healthcare journey.</span>
+
+                    </h1>
+
+
+                    <p>
+
+                        Create your CareBridge account and
+                        connect with a smarter, structured and
+                        more convenient healthcare experience.
+
+                    </p>
+
+
+
+                    <!-- BENEFITS -->
+
+                    <div class="benefits">
+
+
+                        <div class="benefit">
+
+                            <div class="benefit-icon">
+                                ✓
+                            </div>
+
+                            Easy appointment management
+
+                        </div>
+
+
+                        <div class="benefit">
+
+                            <div class="benefit-icon">
+                                +
+                            </div>
+
+                            Connected doctor consultations
+
+                        </div>
+
+
+                        <div class="benefit">
+
+                            <div class="benefit-icon">
+                                ▣
+                            </div>
+
+                            Organized healthcare records
+
+                        </div>
+
+
+                        <div class="benefit">
+
+                            <div class="benefit-icon">
+                                🔒
+                            </div>
+
+                            Secure account access
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+
+            <div class="info-footer">
+
+                © 2026 CareBridge · Healthcare
+                Appointment & Clinical Workflow Platform
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =================================================
+             FORM
+        ================================================== -->
+
+        <section class="form-panel">
+
+
+            <div class="form-wrapper">
+
+
+                <div class="form-header">
+
+                    <h2>
+                        Create your account
+                    </h2>
+
+                    <p>
+                        Enter your details to get started with CareBridge.
+                    </p>
+
+                </div>
+
+
+
+                <!-- =================================================
+                     REGISTRATION FORM
+                ================================================== -->
+
+                <form action="register"
+                      method="post"
+                      id="registerForm">
+
+
+                    <div class="form-grid">
+
+
+                        <!-- FULL NAME -->
+
+                        <div class="input-group full-width">
+
+                            <label for="name">
+                                Full Name
+                            </label>
+
+
+                            <div class="input-wrapper">
+
+                                <span class="input-icon">
+                                    👤
+                                </span>
+
+
+                                <input
+                                    type="text"
+                                    id="name"
+                                    name="name"
+                                    placeholder="Enter your full name"
+                                    autocomplete="name"
+                                    required>
+
+                            </div>
+
+                        </div>
+
+
+
+                        <!-- EMAIL -->
+
+                        <div class="input-group">
+
+                            <label for="email">
+                                Email Address
+                            </label>
+
+
+                            <div class="input-wrapper">
+
+                                <span class="input-icon">
+                                    ✉
+                                </span>
+
+
+                                <input
+                                    type="email"
+                                    id="email"
+                                    name="email"
+                                    placeholder="you@example.com"
+                                    autocomplete="email"
+                                    required>
+
+                            </div>
+
+                        </div>
+
+
+
+                        <!-- PHONE -->
+
+                        <div class="input-group">
+
+                            <label for="phone">
+                                Phone Number
+                            </label>
+
+
+                            <div class="input-wrapper">
+
+                                <span class="input-icon">
+                                    ☎
+                                </span>
+
+
+                                <input
+                                    type="tel"
+                                    id="phone"
+                                    name="phone"
+                                    placeholder="Enter phone number"
+                                    autocomplete="tel"
+                                    pattern="[0-9]{10}"
+                                    title="Enter a valid 10-digit phone number"
+                                    required>
+
+                            </div>
+
+                        </div>
+
+
+
+                        <!-- PASSWORD -->
+
+                        <div class="input-group">
+
+                            <label for="password">
+                                Password
+                            </label>
+
+
+                            <div class="input-wrapper">
+
+                                <span class="input-icon">
+                                    🔒
+                                </span>
+
+
+                                <input
+                                    type="password"
+                                    id="password"
+                                    name="password"
+                                    class="password-input"
+                                    placeholder="Create password"
+                                    minlength="6"
+                                    autocomplete="new-password"
+                                    required>
+
+
+                                <button
+                                    type="button"
+                                    class="password-toggle"
+                                    onclick="togglePassword()"
+                                    id="passwordToggle">
+
+                                    SHOW
+
+                                </button>
+
+                            </div>
+
+                        </div>
+
+
+
+                        <!-- CONFIRM PASSWORD -->
+
+                        <div class="input-group">
+
+                            <label for="confirmPassword">
+                                Confirm Password
+                            </label>
+
+
+                            <div class="input-wrapper">
+
+                                <span class="input-icon">
+                                    🔐
+                                </span>
+
+
+                                <input
+                                    type="password"
+                                    id="confirmPassword"
+                                    class="password-input"
+                                    placeholder="Confirm password"
+                                    minlength="6"
+                                    autocomplete="new-password"
+                                    required>
+
+                            </div>
+
+                        </div>
+
+
+
+                        <!-- ROLE -->
+
+                        <div class="input-group full-width">
+
+                            <label>
+                                Select Account Type
+                            </label>
+
+
+                            <div class="role-selection">
+
+
+                                <!-- PATIENT -->
+
+                                <div class="role-option">
+
+                                    <input
+                                        type="radio"
+                                        id="patient"
+                                        name="role"
+                                        value="PATIENT"
+                                        checked>
+
+                                    <label
+                                        for="patient"
+                                        class="role-label">
+
+                                        <span class="role-symbol">
+                                            P
+                                        </span>
+
+                                        Patient Account
+
+                                    </label>
+
+                                </div>
+
+
+
+                                <!-- DOCTOR -->
+
+                                <div class="role-option">
+
+                                    <input
+                                        type="radio"
+                                        id="doctor"
+                                        name="role"
+                                        value="DOCTOR">
+
+                                    <label
+                                        for="doctor"
+                                        class="role-label">
+
+                                        <span class="role-symbol">
+                                            D
+                                        </span>
+
+                                        Doctor Account
+
+                                    </label>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+
+                    <!-- TERMS -->
+
+                    <label class="terms">
+
+                        <input
+                            type="checkbox"
+                            id="terms"
+                            required>
+
+                        <span>
+
+                            I agree to the CareBridge
+                            <a href="#">
+                                Terms of Service
+                            </a>
+                            and
+                            <a href="#">
+                                Privacy Policy
+                            </a>.
+
+                        </span>
+
+                    </label>
+
+
+
+                    <!-- SUBMIT -->
+
+                    <button
+                        type="submit"
+                        class="register-button"
+                        id="registerButton">
+
+                        Create CareBridge Account
+
+                    </button>
+
+
+                </form>
+
+
+
+                <!-- LOGIN -->
+
+                <div class="login-link">
+
+                    Already have an account?
+
+                    <a href="login.html">
+                        Sign in
+                    </a>
+
+                </div>
+
+
+
+                <!-- SECURITY -->
+
+                <div class="security-note">
+
+                    🔒 Your account information is protected
+                    by secure authentication.
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </div>
+
+
+
+    <!-- =====================================================
+         JAVASCRIPT
+    ====================================================== -->
+
+    <script>
+
+
+        /* =====================================================
+           PASSWORD SHOW / HIDE
+        ===================================================== */
+
+        function togglePassword() {
+
+            const password =
+                document.getElementById("password");
+
+            const confirmPassword =
+                document.getElementById("confirmPassword");
+
+            const button =
+                document.getElementById("passwordToggle");
+
+
+            if (password.type === "password") {
+
+                password.type = "text";
+
+                confirmPassword.type = "text";
+
+                button.textContent = "HIDE";
+
+            } else {
+
+                password.type = "password";
+
+                confirmPassword.type = "password";
+
+                button.textContent = "SHOW";
+
+            }
+
+        }
+
+
+
+        /* =====================================================
+           PASSWORD MATCH VALIDATION
+        ===================================================== */
+
+        document
+            .getElementById("registerForm")
+            .addEventListener("submit", function(event) {
+
+
+                const password =
+                    document.getElementById("password").value;
+
+
+                const confirmPassword =
+                    document.getElementById("confirmPassword").value;
+
+
+                if (password !== confirmPassword) {
+
+                    event.preventDefault();
+
+                    alert(
+                        "Password and Confirm Password do not match."
+                    );
+
+                    return;
+
+                }
+
+
+                /* BUTTON FEEDBACK */
+
+                const button =
+                    document.getElementById("registerButton");
+
+                button.textContent =
+                    "Creating Account...";
+
+                button.style.opacity =
+                    "0.8";
+
+                button.style.cursor =
+                    "wait";
+
+            });
+
+    </script>
+
+
+</body>
+
+</html>

@@ -1,0 +1,28 @@
+# Eclipse
+.metadata/
+.settings/
+.classpath
+.project
+
+# Build files
+build/
+target/
+
+# Java
+*.class
+
+# Logs
+*.log
+
+# Secrets
+.env
+.env.*
+!.env.example
+
+# IDE
+.idea/
+.vscode/
+
+# OS
+.DS_Store
+Thumbs.db

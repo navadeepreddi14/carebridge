@@ -1,0 +1,1 @@
+console.log("CareBridge JavaScript loaded successfully.");
