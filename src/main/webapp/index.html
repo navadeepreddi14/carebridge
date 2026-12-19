@@ -1538,10 +1538,20 @@
 
     </style>
 
+<style>
+.skip-main{position:fixed;z-index:99999;top:8px;left:8px;background:white;color:#102448;padding:12px 18px;border-radius:8px;transform:translateY(-180%)}
+.skip-main:focus{transform:none}
+:where(a,button,summary,input):focus-visible{outline:3px solid #2699dd;outline-offset:4px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+.hero h1{font-size:clamp(2.1rem,5vw,4.5rem);line-height:1.1;letter-spacing:-.04em;text-wrap:balance}
+.hero-description{max-width:48ch}
+@media(max-width:600px){.hero-buttons{display:grid;grid-template-columns:minmax(0,1fr);gap:12px}.hero-buttons a{justify-content:center;min-height:48px}}
+</style>
 </head>
 
 
 <body>
+<a class="skip-main" href="#appointments">Skip to content</a>
 
 
     <!-- =========================================================
@@ -1601,7 +1611,7 @@
          HERO
     ========================================================= -->
 
-    <main>
+    <main id="appointments" tabindex="-1">
 
 
         <section class="hero"
@@ -1620,26 +1630,10 @@
                 </div>
 
 
-                <h1>
-
-                    Better healthcare
-                    <br>
-
-                    starts with a
-                    <span>better bridge.</span>
-
-                </h1>
+                <h1>Find a doctor.<br><span>Plan your visit.</span></h1>
 
 
-                <p class="hero-description">
-
-                    CareBridge brings patients, doctors and
-                    healthcare teams together through one
-                    connected platform for appointments,
-                    consultations, clinical workflows and
-                    healthcare records.
-
-                </p>
+                <p class="hero-description">Check availability, request an appointment and follow its status. After your consultation, return here to view your prescriptions.</p>
 
 
                 <div class="hero-buttons">
@@ -1647,7 +1641,7 @@
                     <a href="login.html"
                        class="primary-btn">
 
-                        Login to CareBridge
+                        Sign in to CareBridge
                         →
 
                     </a>
@@ -1685,7 +1679,7 @@
 
                         <div class="dashboard-title">
 
-                            Today's Healthcare Overview
+                            Appointment overview
 
                         </div>
 
@@ -1694,7 +1688,7 @@
 
                             <span class="live-dot"></span>
 
-                            LIVE
+                            DEMO
 
                         </div>
 
@@ -1805,11 +1799,11 @@
                         <div class="mini-card">
 
                             <div class="mini-number">
-                                24/7
+                                03
                             </div>
 
                             <div class="mini-label">
-                                Secure Access
+                                Care teams
                             </div>
 
                         </div>
@@ -1821,7 +1815,7 @@
 
                 <div class="floating-card two">
 
-                    🔒 Secure Clinical Workflow
+                    Sample consultation
 
                 </div>
 
@@ -1841,11 +1835,11 @@
             <div class="trust-item">
 
                 <div class="trust-number">
-                    24/7
+                    Book
                 </div>
 
                 <div class="trust-label">
-                    Platform Availability
+                    Choose a time
                 </div>
 
             </div>
@@ -1854,11 +1848,11 @@
             <div class="trust-item">
 
                 <div class="trust-number">
-                    3
+                    Track
                 </div>
 
                 <div class="trust-label">
-                    Connected User Roles
+                    Appointment status
                 </div>
 
             </div>
@@ -1867,11 +1861,11 @@
             <div class="trust-item">
 
                 <div class="trust-number">
-                    1
+                    Meet
                 </div>
 
                 <div class="trust-label">
-                    Unified Healthcare Platform
+                    Doctor consultation
                 </div>
 
             </div>
@@ -1880,11 +1874,11 @@
             <div class="trust-item">
 
                 <div class="trust-number">
-                    100%
+                    View
                 </div>
 
                 <div class="trust-label">
-                    Workflow Focused
+                    Prescription history
                 </div>
 
             </div>
@@ -2291,7 +2285,7 @@
 
 
                     <div class="security-point">
-                        🔐 Secure Authentication
+                        Account sign-in
                     </div>
 
 
